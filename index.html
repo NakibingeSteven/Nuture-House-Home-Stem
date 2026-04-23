@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nurture House Home STEM | SANLABS — Big, Bold Learning for Ages 6–18</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* CUDDLY, KID-FRIENDLY FONTS + BIGGER EVERYTHING */
+        body {
+            font-family: 'Quicksand', 'Comic Neue', 'Segoe UI', 'Nunito', system-ui, -apple-system, sans-serif;
+            background: #FEF7E8;
+            color: #2D3E2B;
+            line-height: 1.45;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        /* LIGHT + DARK THEMES (still warm, but bigger) */
+        :root {
+            --bg-body: #FEF5E6;
+            --bg-card: #FFFFFF;
+            --text-primary: #2D3E2B;
+            --text-secondary: #5B6E4A;
+            --accent-warm: #F39C12;
+            --accent-deep: #D35400;
+            --soft-border: #F5E2C8;
+            --header-bg: linear-gradient(125deg, #F9A825 0%, #F57C00 100%);
+            --badge-bg: #FFE0B5;
+            --shadow: 0 18px 32px rgba(0, 0, 0, 0.1);
+            --btn-bg: #F57C00;
+            --chip-bg: #FFF0DF;
+            --footer-color: #B2A07E;
+        }
+
+        body.dark {
+            --bg-body: #1A2A18;
+            --bg-card: #2F4030;
+            --text-primary: #FDF5E6;
+            --text-secondary: #CFDDC0;
+            --accent-warm: #F39C12;
+            --accent-deep: #F7B05E;
+            --soft-border: #506843;
+            --header-bg: linear-gradient(125deg, #2C5F2D 0%, #1F3E21 100%);
+            --badge-bg: #4C6A42;
+            --shadow: 0 18px 32px rgba(0, 0, 0, 0.3);
+            --btn-bg: #F39C12;
+            --chip-bg: #415A36;
+            --footer-color: #9AB87A;
+        }
+
+        /* bigger rounded cards, spacious layout */
+        .theme-toggle-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            padding: 1rem 1.5rem 0;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .toggle-switch {
+            background: var(--bg-card);
+            border-radius: 80px;
+            padding: 6px;
+            display: inline-flex;
+            gap: 12px;
+            border: 2px solid var(--soft-border);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+        }
+
+        .toggle-btn {
+            background: transparent;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--text-secondary);
+            transition: 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: var(--accent-warm);
+            color: white;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        /* GIANT HEADER — fun & bouncy */
+        .brand-header {
+            background: var(--header-bg);
+            border-radius: 0 0 4rem 4rem;
+            padding: 2.5rem 1.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .brand-header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: #FFF5E6;
+            text-shadow: 5px 5px 0 #A55217;
+            word-break: keep-all;
+        }
+
+        .age-badge {
+            background: #FFD966;
+            display: inline-block;
+            padding: 0.7rem 1.8rem;
+            border-radius: 80px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #78481A;
+            margin-top: 18px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .sanlabs-tag {
+            font-size: 1rem;
+            margin-top: 12px;
+            color: #FFF0D0;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.8rem 2.5rem;
+        }
+
+        /* BIG CARDS GRID — not squeezed, full width */
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .theme-card {
+            background: var(--bg-card);
+            border-radius: 2.5rem;
+            padding: 1.8rem;
+            border: 3px solid var(--soft-border);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+        }
+
+        .theme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 36px rgba(0,0,0,0.15);
+            border-color: var(--accent-warm);
+        }
+
+        .theme-icon {
+            font-size: 4.2rem;
+            background: var(--badge-bg);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            flex-shrink: 0;
+        }
+
+        .theme-info h3 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--accent-deep);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .activity-count {
+            background: var(--chip-bg);
+            border-radius: 60px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--text-primary);
+        }
+
+        .theme-desc-sm {
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        /* ACTIVITIES VIEW — big comfy space */
+        .activities-view {
+            display: none;
+            animation: bouncePop 0.25s ease;
+        }
+
+        .activities-view.active {
+            display: block;
+        }
+
+        @keyframes bouncePop {
+            0% { opacity: 0; transform: scale(0.97); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .back-btn {
+            background: var(--btn-bg);
+            border: none;
+            color: white;
+            font-weight: 800;
+            padding: 1rem 2rem;
+            border-radius: 70px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.1s;
+            font-family: inherit;
+        }
+
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+
+        .theme-header-card {
+            background: var(--bg-card);
+            border-radius: 2.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 16px solid var(--accent-warm);
+            box-shadow: var(--shadow);
+        }
+
+        .theme-header-card h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .activity-card {
+            background: var(--bg-card);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            border: 2px solid var(--soft-border);
+            transition: 0.1s;
+        }
+
+        .activity-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent-deep);
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-code {
+            font-family: monospace;
+            font-size: 0.9rem;
+            background: var(--badge-bg);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            margin: 8px 0 8px;
+            font-weight: 800;
+        }
+
+        .activity-desc {
+            font-size: 1rem;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .activity-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 0.8rem 0;
+        }
+
+        .meta-chip {
+            background: var(--chip-bg);
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .download-btn {
+            background: var(--btn-bg);
+            color: white;
+            border: none;
+            padding: 0.9rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: 0.1s;
+        }
+
+        .download-btn:active {
+            transform: scale(0.96);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--footer-color);
+        }
+
+        /* RESPONSIVE: never squeeze! */
+        @media (max-width: 760px) {
+            .container {
+                padding: 0 1rem 2rem;
+            }
+            .brand-header h1 {
+                font-size: 2rem;
+            }
+            .themes-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .theme-card {
+                padding: 1.2rem;
+                gap: 1rem;
+            }
+            .theme-icon {
+                width: 75px;
+                height: 75px;
+                font-size: 3rem;
+            }
+            .theme-info h3 {
+                font-size: 1.6rem;
+            }
+            .activity-title {
+                font-size: 1.4rem;
+            }
+            .back-btn {
+                font-size: 1rem;
+                padding: 0.7rem 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="theme-toggle-wrapper">
+    <div class="toggle-switch">
+        <button class="toggle-btn" id="lightModeBtn">☀️ Light Mode</button>
+        <button class="toggle-btn" id="darkModeBtn">🌙 Dark Mode</button>
+    </div>
+</div>
+
+<div class="brand-header">
+    <h1>🌿 NURTURE HOUSE<br><span style="font-size:1.6rem;">HOME STEM</span></h1>
+    <div class="age-badge">🧒 AGES 6 – 18 &nbsp;&nbsp;|&nbsp;&nbsp; 👩‍🏫 FAMILY + SCHOOL</div>
+    <div class="sanlabs-tag">by SANLABS — big discoveries, bigger fun!</div>
+</div>
+
+<div class="container">
+    <!-- THEMES GALLERY (BIG CARDS) -->
+    <div id="galleryView">
+        <div class="themes-grid" id="themesGrid"></div>
+        <div class="footer">✨ 10 THEMES · 50+ HANDS-ON ACTIVITIES · LEARN BY DOING ✨</div>
+    </div>
+
+    <!-- ACTIVITIES DYNAMIC PANEL -->
+    <div id="activitiesPanel"></div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // COMPLETE 10 THEMES DATA (based on your directory_structure_map.txt)
+    // ALL file paths are correct relative to Website_Updated folder
+    // --------------------------------------------------------------
+    const THEMES = [
+        { id: "utilities", icon: "💡🔌", name: "Utilities", shortDesc: "Energy, water & power", activities: [
+            { code: "1.1", name: "Appliance Power Audit", desc: "Calculate daily energy use of appliances. Which device costs the most?", subjects: "Maths, Physics", duration: "45 min", file: "Utilities/1.1_Appliance_Power_Audit.docx" },
+            { code: "1.2", name: "Water Flow Rate", desc: "Measure tap flow rate, estimate family water usage & storage needs.", subjects: "Maths, Science", duration: "40 min", file: "Utilities/1.2_Water_Flow_Rate.docx" },
+            { code: "1.3", name: "Electricity Units Explorer", desc: "Track meter readings, compute daily units & cost per appliance.", subjects: "Maths", duration: "35 min", file: "Utilities/1.3_Electricity_Units_Explorer.docx" },
+            { code: "1.4", name: "Water Container Census", desc: "Inventory all water containers, calculate total litres available.", subjects: "Maths", duration: "30 min", file: "Utilities/1.4_Water_Container_Census.docx" },
+            { code: "1.5", name: "Charcoal / Gas / Electric Cooking", desc: "Compare cooking methods: cost, speed, environmental impact.", subjects: "Science, Maths", duration: "50 min", file: "Utilities/1.5_Charcoal_Gas_Electric_Cooking.docx" }
+        ]},
+        { id: "food", icon: "🍳🥑", name: "Food & Kitchen", shortDesc: "Cooking, nutrition & market maths", activities: [
+            { code: "2.1", name: "Recipe Scaling", desc: "Scale a family recipe using proportions. Great for big celebrations!", subjects: "Maths", duration: "30 min", file: "Food & Kitchen/2.1_Recipe_Scaling.docx" },
+            { code: "2.2", name: "Cooking Time Study", desc: "Compare cooking methods & energy used.", subjects: "Science", duration: "45 min", file: "Food & Kitchen/2.2_Cooking_Time_Study.docx" },
+            { code: "2.3", name: "Market Price Comparison", desc: "Compare prices of 10 ingredients from different markets.", subjects: "Maths", duration: "40 min", file: "Food & Kitchen/2.3_Market_Price_Comparison.docx" },
+            { code: "2.4", name: "Food Group Audit", desc: "Classify meals as GO, GROW, GLOW — balance your plate.", subjects: "Biology, Maths", duration: "5 days", file: "Food & Kitchen/2.4_Food_Group_Audit.docx" },
+            { code: "2.5", name: "Food Spoilage Science", desc: "Monitor and graph spoilage rates in different conditions.", subjects: "Science", duration: "4 days", file: "Food & Kitchen/2.5_Food_Spoilage_Science.docx" },
+            { code: "2.6", name: "Kitchen Object Census", desc: "Count and classify kitchen tools; find averages and ratios.", subjects: "Maths", duration: "25 min", file: "Food & Kitchen/2.6_Kitchen_Object_Census.docx" }
+        ]},
+        { id: "clothing", icon: "👚👟", name: "Belongings", shortDesc: "Clothes, shoes & household ratios", activities: [
+            { code: "3.1", name: "The Shoe Survey", desc: "Count shoes, calculate mean, median, mode, and fractions.", subjects: "Maths", duration: "30 min", file: "Clothing & Household Items/3.1_The_Shoe_Survey.docx" },
+            { code: "3.2", name: "Clothing Ratios", desc: "Ratio of tops to bottoms & wardrobe fractions.", subjects: "Maths", duration: "35 min", file: "Clothing & Household Items/3.2_Clothing_Ratios.docx" },
+            { code: "3.3", name: "Maximum Days Without Washing", desc: "Estimate laundry cycles based on wardrobe size.", subjects: "Maths", duration: "25 min", file: "Clothing & Household Items/3.3_Maximum_Days_Without_Washing.docx" },
+            { code: "3.5", name: "Oldest vs Newest Household Timeline", desc: "Age of belongings & average item age.", subjects: "Maths", duration: "40 min", file: "Clothing & Household Items/3.5_Oldest_vs_Newest_Household_Timeline.docx" }
+        ]},
+        { id: "space", icon: "🏡📏", name: "Space & Structure", shortDesc: "Measure, draw, map your home", activities: [
+            { code: "4.1", name: "Room Measurements & Area", desc: "Measure each room, find areas & fractions.", subjects: "Maths", duration: "45 min", file: "Space & Structure/4.1_Room_Measurements_Area.docx" },
+            { code: "4.2", name: "Simple House Plan", desc: "Draw a bird's eye home plan with scale.", subjects: "Maths, Geography", duration: "50 min", file: "Space & Structure/4.2_Simple_House_Plan.docx" },
+            { code: "4.3", name: "Compound & Open Space", desc: "Fraction of garden, house, parking spaces.", subjects: "Maths", duration: "40 min", file: "Space & Structure/4.3_Compound_Open_Space.docx" },
+            { code: "4.4", name: "Volume of a Room", desc: "Calculate bedroom volume and mass of air.", subjects: "Maths, Physics", duration: "40 min", file: "Space & Structure/4.4_Volume_of_a_Room.docx" },
+            { code: "4.5", name: "Window, Door & Veranda Survey", desc: "Ratios and replacement cost estimation.", subjects: "Maths", duration: "35 min", file: "Space & Structure/4.5_Window_Door_Veranda_Survey.docx" },
+            { code: "4.6", name: "Shadow Mapping", desc: "Track sun movement by measuring 3 shadows per day.", subjects: "Science", duration: "Full day", file: "Space & Structure/4.6_Shadow_Mapping.docx" }
+        ]},
+        { id: "bible", icon: "📖🌟", name: "Bible & Patterns", shortDesc: "Numbers, temple & wonder", activities: [
+            { code: "5.1", name: "Patterns of Seven", desc: "Discover the number 7 across scripture.", subjects: "Religious Studies, Maths", duration: "35 min", file: "Bible/5.1 Patterns of Seven.docx" },
+            { code: "5.2", name: "The Biblical Census", desc: "Analyze census data from Numbers.", subjects: "Maths", duration: "40 min", file: "Bible/5.2 The Biblical Census.docx" },
+            { code: "5.3", name: "Solomon's Temple Dimensions", desc: "Calculate area and volume of the temple.", subjects: "Maths", duration: "45 min", file: "Bible/5.3 Solomon's Temple Dimensions.docx" },
+            { code: "5.4", name: "Feeding Multitudes — Ratio", desc: "Proportions from loaves and fishes.", subjects: "Maths", duration: "30 min", file: "Bible/5.4 Feeding Multitudes — Ratio & Proportion.docx" },
+            { code: "5.5", name: "Stewardship & Resources", desc: "Biblical stewardship & household resources.", subjects: "Ethics, Maths", duration: "35 min", file: "Bible/5.5 Stewardship & Resources.docx" }
+        ]},
+        { id: "family", icon: "👨‍👩‍👧‍👦💖", name: "Family Members", shortDesc: "Data, growth & chores", activities: [
+            { code: "6.1", name: "Family Data Chart", desc: "Collect ages, heights, birth months; create graphs.", subjects: "Maths", duration: "30 min", file: "Family Members/Theme_6_Activity_1_Family_Data_Chart.docx" },
+            { code: "6.2", name: "Family Fractions & Percentages", desc: "Gender/age fractions in your family.", subjects: "Maths", duration: "25 min", file: "Family Members/Theme_6_Activity_2_Family_Fractions_&_Percentages.docx" },
+            { code: "6.3", name: "Family Tree & Exponential Growth", desc: "Exponential growth across generations.", subjects: "Maths", duration: "40 min", file: "Family Members/Theme_6_Activity_3_Family_Tree_&_Exponential_Growth.docx" },
+            { code: "6.4", name: "Height Prediction Formula", desc: "Predict adult height using mid-parental formula.", subjects: "Biology, Maths", duration: "20 min", file: "Family Members/Theme_6_Activity_4_Height_Prediction_Formula.docx" },
+            { code: "6.5", name: "Chore Fairness Study", desc: "Track chore hours, calculate equity ratio.", subjects: "Maths, Social", duration: "3 days", file: "Family Members/Theme_6_Activity_5_Chore_Fairness_Study.docx" },
+            { code: "6.6", name: "Sleep Pattern Analysis", desc: "7-day sleep log compare with recommendations.", subjects: "Health, Maths", duration: "7 days", file: "Family Members/Theme_6_Activity_6_Sleep_Pattern_Analysis.docx" },
+            { code: "6.7", name: "Family Communication Tracker", desc: "Daily conversation tracker & graphing.", subjects: "Literacy, Maths", duration: "5 days", file: "Family Members/Theme_6_Activity_7_Family_Communication_Tracker.docx" }
+        ]},
+        { id: "machines", icon: "🚲🔧", name: "Machines & Transport", shortDesc: "Bicycle maths, fuel & gears", activities: [
+            { code: "7.1", name: "Bicycle Wheel Mathematics", desc: "Circumference & rotations per km.", subjects: "Maths", duration: "35 min", file: "Machines and transport/Activity_7.1_Bicycle_Wheel_Mathematics.docx" },
+            { code: "7.2", name: "Speed Distance Time", desc: "Measure walking/biking speed.", subjects: "Physics, Maths", duration: "40 min", file: "Machines and transport/Activity_7.2_Speed_Distance_Time.docx" },
+            { code: "7.3", name: "Fuel Cost Calculator", desc: "Monthly fuel cost and efficiency.", subjects: "Maths", duration: "30 min", file: "Machines and transport/Activity_7.3_Fuel_Cost_Calculator.docx" },
+            { code: "7.4", name: "Machine Inventory Classification", desc: "Find simple vs compound machines at home.", subjects: "Science", duration: "25 min", file: "Machines and transport/Activity_7.4_Machine_Inventory_Classification.docx" },
+            { code: "7.5", name: "Simple Machines Treasure Hunt", desc: "Hunt for levers, pulleys & screws.", subjects: "Physics", duration: "45 min", file: "Machines and transport/Activity_7.5_Simple_Machines_Treasure_Hunt.docx" }
+        ]},
+        { id: "plants", icon: "🌱🌼", name: "Plants & Garden", shortDesc: "Seeds, leaves & soil science", activities: [
+            { code: "8.1", name: "Seed Germination Race", desc: "Compare beans, maize, and peas germination speed.", subjects: "Biology", duration: "7 days", file: "Plants & Garden/Activity_8.1_Seed_Germination_Race.docx" },
+            { code: "8.2", name: "Leaf Geometry", desc: "Leaf length/width & Fibonacci patterns.", subjects: "Maths, Botany", duration: "40 min", file: "Plants & Garden/Activity_8.2_Leaf_Geometry.docx" },
+            { code: "8.3", name: "Photosynthesis Experiment", desc: "Light vs dark oxygen production.", subjects: "Science", duration: "2 days", file: "Plants & Garden/Activity_8.3_Photosynthesis_Experiment.docx" },
+            { code: "8.4", name: "Soil Water Retention Test", desc: "Clay, sand, loam water holding capacity.", subjects: "Science", duration: "1 hour", file: "Plants & Garden/Activity_8.4_Soil_Water_Retention_Test.docx" },
+            { code: "8.5", name: "Garden Planning Crop Spacing", desc: "Plan a veggie bed, max plants per spacing.", subjects: "Maths, Agriculture", duration: "45 min", file: "Plants & Garden/Activity_8.5_Garden_Planning_Crop_Spacing.docx" },
+            { code: "8.6", name: "Crop Growth Timelines", desc: "Track crop height, create growth graph.", subjects: "Biology, Maths", duration: "2 weeks", file: "Plants & Garden/Activity_8.6_Crop_Growth_Timelines.docx" }
+        ]},
+        { id: "weather", icon: "🌤️💧", name: "Weather & Environment", shortDesc: "Rain, wind & heat", activities: [
+            { code: "9.1", name: "Two-Week Weather Log", desc: "Record temperature, rainfall & clouds.", subjects: "Geography, Maths", duration: "14 days", file: "Weather & Environment/9.1 Two-Week Weather Log.docx" },
+            { code: "9.2", name: "Rainwater Collection Calculation", desc: "Rain gauge & litres per square metre.", subjects: "Maths", duration: "1 week", file: "Weather & Environment/9.2 Rainwater Collection & Calculation.docx" },
+            { code: "9.3", name: "Surface Heat Experiment", desc: "Compare ground, grass & concrete temps.", subjects: "Science", duration: "Afternoon", file: "Weather & Environment/9.3 Surface Heat Experiment.docx" },
+            { code: "9.4", name: "Wind Direction Tracker", desc: "Build a wind vane & track wind patterns.", subjects: "Science", duration: "5 days", file: "Weather & Environment/9.4 Wind Direction Tracker.docx" }
+        ]},
+        { id: "health", icon: "💪❤️", name: "Body & Health", shortDesc: "Pulse, lungs & strength", activities: [
+            { code: "10.1", name: "Pulse Rate & Exercise Science", desc: "Resting vs active pulse and recovery graphs.", subjects: "Biology, Maths", duration: "35 min", file: "Body & Health/10.1 Pulse Rate & Exercise Science.docx" },
+            { code: "10.2", name: "Hand Washing Study", desc: "Test handwashing techniques.", subjects: "Health Science", duration: "30 min", file: "Body & Health/10.2 Hand Washing Study.docx" },
+            { code: "10.3", name: "Daily Water Intake Tracker", desc: "Track 3-day hydration compared to guidelines.", subjects: "Health, Maths", duration: "3 days", file: "Body & Health/10.3 Daily Water Intake Tracker.docx" },
+            { code: "10.4", name: "Body Measurements & Proportions", desc: "Arm span vs height, Vitruvian ratios.", subjects: "Maths", duration: "30 min", file: "Body & Health/10.4 Body Measurements & Proportions.docx" },
+            { code: "10.5", name: "Lung Capacity Estimate", desc: "Balloon method to estimate vital capacity.", subjects: "Biology, Maths", duration: "35 min", file: "Body & Health/10.5 Lung Capacity Estimate.docx" }
+        ]}
+    ];
+
+    // DOM elements
+    const galleryDiv = document.getElementById('themesGrid');
+    const activitiesPanel = document.getElementById('activitiesPanel');
+    const galleryView = document.getElementById('galleryView');
+
+    function renderThemes() {
+        galleryDiv.innerHTML = '';
+        THEMES.forEach(theme => {
+            const card = document.createElement('div');
+            card.className = 'theme-card';
+            card.innerHTML = `
+                <div class="theme-icon">${theme.icon}</div>
+                <div class="theme-info">
+                    <h3>${theme.name}</h3>
+                    <div class="activity-count">📘 ${theme.activities.length} hands-on</div>
+                    <div class="theme-desc-sm">${theme.shortDesc}</div>
+                </div>
+            `;
+            card.addEventListener('click', () => openTheme(theme.id));
+            galleryDiv.appendChild(card);
+        });
+    }
+
+    function openTheme(themeId) {
+        const theme = THEMES.find(t => t.id === themeId);
+        if (!theme) return;
+        const activitiesHtml = `
+            <div class="activities-view active" id="activeActivitiesView">
+                <button class="back-btn" id="closeActivitiesBtn">🧭 ← Back to all themes</button>
+                <div class="theme-header-card">
+                    <h2>${theme.icon} ${theme.name}</h2>
+                    <p style="margin-top:0.5rem; font-size:1.1rem;">${theme.activities.length} awesome activities — for ages 6–18</p>
+                </div>
+                <div class="activity-list">
+                    ${theme.activities.map(act => `
+                        <div class="activity-card">
+                            <div class="activity-title">${act.name}</div>
+                            <div class="activity-code">${act.code}</div>
+                            <div class="activity-desc">${act.desc}</div>
+                            <div class="activity-meta">
+                                <span class="meta-chip">📖 ${act.subjects}</span>
+                                <span class="meta-chip">⏱️ ${act.duration}</span>
+                            </div>
+                            <a href="${act.file}" class="download-btn" download>📥 Download Workbook (.docx)</a>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        activitiesPanel.innerHTML = activitiesHtml;
+        galleryView.style.display = 'none';
+        activitiesPanel.style.display = 'block';
+        const closeBtn = document.getElementById('closeActivitiesBtn');
+        if (closeBtn) closeBtn.addEventListener('click', () => {
+            galleryView.style.display = 'block';
+            activitiesPanel.style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // THEME TOGGLE (Dark/Light)
+    function initTheme() {
+        const saved = localStorage.getItem('nurtureTheme');
+        if (saved === 'dark') {
+            document.body.classList.add('dark');
+            document.getElementById('darkModeBtn')?.classList.add('active');
+            document.getElementById('lightModeBtn')?.classList.remove('active');
+        } else {
+            document.body.classList.remove('dark');
+            document.getElementById('lightModeBtn')?.classList.add('active');
+            document.getElementById('darkModeBtn')?.classList.remove('active');
+        }
+    }
+    function setTheme(theme) {
+        if (theme === 'dark') {
+            document.body.classList.add('dark');
+            localStorage.setItem('nurtureTheme', 'dark');
+            document.getElementById('darkModeBtn')?.classList.add('active');
+            document.getElementById('lightModeBtn')?.classList.remove('active');
+        } else {
+            document.body.classList.remove('dark');
+            localStorage.setItem('nurtureTheme', 'light');
+            document.getElementById('lightModeBtn')?.classList.add('active');
+            document.getElementById('darkModeBtn')?.classList.remove('active');
+        }
+    }
+
+    renderThemes();
+    activitiesPanel.style.display = 'none';
+    initTheme();
+    document.getElementById('lightModeBtn')?.addEventListener('click', () => setTheme('light'));
+    document.getElementById('darkModeBtn')?.addEventListener('click', () => setTheme('dark'));
+</script>
+</body>
+</html>

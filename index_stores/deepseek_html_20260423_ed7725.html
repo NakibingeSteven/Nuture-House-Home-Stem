@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SANLABS Nurture House | Home Science for African Families</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Merriweather', 'Georgia', serif;
+            background: #FCF7E8;  /* warm earth tone */
+            color: #2C2B28;
+            line-height: 1.5;
+        }
+
+        /* earthy gradient for header */
+        .hero {
+            background: linear-gradient(125deg, #6B4E3A 0%, #A77B55 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 0 0 48px 48px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            letter-spacing: -0.5px;
+            color: #FFEFD6;
+            font-weight: 700;
+            text-shadow: 2px 2px 0 #3E2A1F;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #FFF2E0;
+            max-width: 700px;
+            margin: 0.75rem auto 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem;
+        }
+
+        /* theme grid */
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .theme-card {
+            background: #FFFFFFF0;
+            backdrop-filter: blur(0px);
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #EADBC5;
+            background: #FFFCF5;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -12px rgba(92, 63, 41, 0.25);
+            border-color: #C8A87C;
+            background: #FFFFFA;
+        }
+
+        .theme-icon {
+            font-size: 3.2rem;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+            background: #F5E7D9;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+        }
+
+        .theme-card h2 {
+            font-size: 1.7rem;
+            margin: 1rem 0 0.3rem;
+            color: #5A3E2B;
+            font-weight: 600;
+        }
+
+        .theme-sub {
+            color: #8B6B4D;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid #D9B48B;
+            padding-left: 10px;
+        }
+
+        .theme-desc {
+            color: #4A3B2C;
+            font-size: 0.95rem;
+            margin: 0.8rem 0 1rem;
+            line-height: 1.4;
+        }
+
+        .activity-count {
+            background: #EEDCC8;
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #4E3624;
+        }
+
+        /* activities view */
+        .activities-view {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .activities-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .back-button {
+            background: #B48C5C;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .back-button:hover {
+            background: #8B5E3C;
+            transform: translateX(-4px);
+        }
+
+        .activities-header {
+            background: #FFF2E4;
+            padding: 1.8rem 2rem;
+            border-radius: 32px;
+            margin-bottom: 2rem;
+            border-left: 8px solid #C28A5C;
+        }
+
+        .activities-header h2 {
+            font-size: 2rem;
+            color: #5A3E2B;
+        }
+
+        .activities-header .sub {
+            color: #826545;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            transition: all 0.2s;
+            border: 1px solid #F0E2D2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .activity-card:hover {
+            border-color: #DCC09E;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .activity-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #4D3421;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-code {
+            font-family: monospace;
+            font-size: 0.75rem;
+            background: #F0E3D4;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            color: #7A562E;
+            margin-bottom: 0.75rem;
+        }
+
+        .activity-desc {
+            color: #4F463C;
+            margin: 0.75rem 0;
+            line-height: 1.45;
+        }
+
+        .activity-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+        }
+
+        .meta-chip {
+            background: #F9F1E8;
+            padding: 0.3rem 1rem;
+            border-radius: 100px;
+            color: #6C4F32;
+        }
+
+        .download-btn {
+            background: #C28A5C;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .download-btn:hover {
+            background: #9B6A42;
+            transform: scale(1.02);
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #9F8468;
+            border-top: 1px solid #E6D5C0;
+            padding-top: 2rem;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 0 1rem 2rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .themes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <h1>🏡 SANLABS NURTURE HOUSE</h1>
+    <p>Mathematics & Home Science — rooted in daily African family life. Explore, measure, cook, garden, and learn.</p>
+</div>
+
+<div class="container">
+    <!-- THEMES GALLERY (10 THEMES) -->
+    <div id="themesGallery">
+        <div class="themes-grid" id="themesContainer"></div>
+        <div class="footer-note">
+            🌍 10 complete themes · 50+ hands-on activities · grounded in real home learning
+        </div>
+    </div>
+
+    <!-- ACTIVITIES PANELS (dynamic) -->
+    <div id="activitiesPanel"></div>
+</div>
+
+<script>
+    // ------------------------------------------------------------------
+    // Complete dataset based on the directory_structure_map.txt & file paths
+    // Correct activity counts and links (relative to website root)
+    // ------------------------------------------------------------------
+    const THEMES_DATA = [
+        {
+            id: "utilities",
+            icon: "💡🔌",
+            title: "Utilities",
+            subtitle: "Electricity, Water & Energy",
+            desc: "Understand your home's power and water footprint. Calculate costs, flow rates, and smart usage.",
+            color: "#C28A5C",
+            activities: [
+                { code: "1.1", name: "Appliance Power Audit", desc: "Calculate daily energy use of appliances. Identify the most power-hungry device and check household load safety.", subjects: "Maths, Physics", duration: "45 min", file: "Utilities/1.1_Appliance_Power_Audit.docx" },
+                { code: "1.2", name: "Water Flow Rate", desc: "Measure tap flow rate, estimate daily family water consumption, and calculate stored water survival days.", subjects: "Maths, Science", duration: "40 min", file: "Utilities/1.2_Water_Flow_Rate.docx" },
+                { code: "1.3", name: "Electricity Units Explorer", desc: "Track electricity meter readings, compute daily units, and find cost per appliance.", subjects: "Maths", duration: "35 min", file: "Utilities/1.3_Electricity_Units_Explorer.docx" },
+                { code: "1.4", name: "Water Container Census", desc: "Inventory all water storage containers and compute total litres available.", subjects: "Maths", duration: "30 min", file: "Utilities/1.4_Water_Container_Census.docx" },
+                { code: "1.5", name: "Charcoal / Gas / Electric Cooking", desc: "Compare three cooking methods: cost, speed, and environmental impact.", subjects: "Science, Maths", duration: "50 min", file: "Utilities/1.5_Charcoal_Gas_Electric_Cooking.docx" }
+            ]
+        },
+        {
+            id: "foodKitchen",
+            icon: "🍳🥕",
+            title: "Food & Kitchen",
+            subtitle: "Cooking, Nutrition & Measurements",
+            desc: "Scale recipes, compare market prices, analyze food groups, and reduce spoilage.",
+            activities: [
+                { code: "2.1", name: "Recipe Scaling", desc: "Multiply a family recipe for more people using proportions, recalc costs.", subjects: "Maths", duration: "30 min", file: "Food & Kitchen/2.1_Recipe_Scaling.docx" },
+                { code: "2.2", name: "Cooking Time Study", desc: "Compare cooking times for different methods (saucepan vs pressure cooker).", subjects: "Science", duration: "45 min", file: "Food & Kitchen/2.2_Cooking_Time_Study.docx" },
+                { code: "2.3", name: "Market Price Comparison", desc: "Collect prices of 10 ingredients from two markets; find percentage difference.", subjects: "Maths", duration: "40 min (plus market trip)", file: "Food & Kitchen/2.3_Market_Price_Comparison.docx" },
+                { code: "2.4", name: "Food Group Audit", desc: "Classify meals into GO, GROW, GLOW; 5-day balanced diet analysis.", subjects: "Biology, Maths", duration: "5 days tracking", file: "Food & Kitchen/2.4_Food_Group_Audit.docx" },
+                { code: "2.5", name: "Food Spoilage Science", desc: "Monitor how fast different foods spoil at room temp vs fridge.", subjects: "Science", duration: "4 days", file: "Food & Kitchen/2.5_Food_Spoilage_Science.docx" },
+                { code: "2.6", name: "Kitchen Object Census", desc: "Count, categorize, and calculate averages of kitchen tools.", subjects: "Maths", duration: "25 min", file: "Food & Kitchen/2.6_Kitchen_Object_Census.docx" }
+            ]
+        },
+        {
+            id: "clothing",
+            icon: "👕👖",
+            title: "Belongings",
+            subtitle: "Clothes, Shoes & Household Items",
+            desc: "Ratios, wardrobes, and mindful consumption — understanding what we own.",
+            activities: [
+                { code: "3.1", name: "The Shoe Survey", desc: "Count shoes per family member, find mean, median, mode.", subjects: "Maths", duration: "30 min", file: "Clothing & Household Items/3.1_The_Shoe_Survey.docx" },
+                { code: "3.2", name: "Clothing Ratios", desc: "Ratio of tops to bottoms, fraction of daily vs occasional clothes.", subjects: "Maths", duration: "35 min", file: "Clothing & Household Items/3.2_Clothing_Ratios.docx" },
+                { code: "3.3", name: "Maximum Days Without Washing", desc: "Calculate how many days you can go before laundry based on wardrobe.", subjects: "Maths", duration: "25 min", file: "Clothing & Household Items/3.3_Maximum_Days_Without_Washing.docx" },
+                { code: "3.5", name: "Oldest vs Newest Household Timeline", desc: "Estimate the age of 10 items, compute average age of possessions.", subjects: "Maths", duration: "40 min", file: "Clothing & Household Items/3.5_Oldest_vs_Newest_Household_Timeline.docx" }
+            ]
+        },
+        {
+            id: "space",
+            icon: "🏠📐",
+            title: "Space & Structure",
+            subtitle: "Measuring Rooms, Plans & Compound",
+            desc: "Draw house plans, calculate area and volume, understand your living space.",
+            activities: [
+                { code: "4.1", name: "Room Measurements & Area", desc: "Measure each room's length/width; compute floor area and fractions.", subjects: "Maths", duration: "45 min", file: "Space & Structure/4.1_Room_Measurements_Area.docx" },
+                { code: "4.2", name: "Simple House Plan", desc: "Draw a bird's eye plan with scale (1cm:1m). Include compound fence.", subjects: "Maths, Geography", duration: "50 min", file: "Space & Structure/4.2_Simple_House_Plan.docx" },
+                { code: "4.3", name: "Compound & Open Space", desc: "Measure full compound, fractions of garden/house/parking.", subjects: "Maths", duration: "40 min", file: "Space & Structure/4.3_Compound_Open_Space.docx" },
+                { code: "4.4", name: "Volume of a Room", desc: "Calculate bedroom volume, mass of air, air replacement time.", subjects: "Maths, Physics", duration: "40 min", file: "Space & Structure/4.4_Volume_of_a_Room.docx" },
+                { code: "4.5", name: "Window, Door & Veranda Survey", desc: "Ratio of windows to rooms, estimate replacement cost.", subjects: "Maths", duration: "35 min", file: "Space & Structure/4.5_Window_Door_Veranda_Survey.docx" },
+                { code: "4.6", name: "Shadow Mapping", desc: "Track sun position by measuring shadow length at 7am, 12pm, 5pm.", subjects: "Science, Geography", duration: "Full day", file: "Space & Structure/4.6_Shadow_Mapping.docx" }
+            ]
+        },
+        {
+            id: "bible",
+            icon: "📖✨",
+            title: "Bible & Patterns",
+            subtitle: "Numbers, Census & Temple Dimensions",
+            desc: "Discover mathematical patterns in scripture, stewardship and proportions.",
+            activities: [
+                { code: "5.1", name: "Patterns of Seven", desc: "Explore the number seven throughout the Bible (7 days, 7 churches, etc).", subjects: "Religious Studies, Maths", duration: "35 min", file: "Bible/5.1 Patterns of Seven.docx" },
+                { code: "5.2", name: "The Biblical Census", desc: "Analyze census numbers in Numbers and relate to population ratios.", subjects: "Maths", duration: "40 min", file: "Bible/5.2 The Biblical Census.docx" },
+                { code: "5.3", name: "Solomon's Temple Dimensions", desc: "Calculate area, volume ratios using Solomon’s temple measurements.", subjects: "Maths", duration: "45 min", file: "Bible/5.3 Solomon's Temple Dimensions.docx" },
+                { code: "5.4", name: "Feeding Multitudes — Ratio & Proportion", desc: "Proportion study based on loaves and fishes miracle.", subjects: "Maths", duration: "30 min", file: "Bible/5.4 Feeding Multitudes — Ratio & Proportion.docx" },
+                { code: "5.5", name: "Stewardship & Resources", desc: "Connect biblical stewardship with household resource allocation.", subjects: "Ethics, Maths", duration: "35 min", file: "Bible/5.5 Stewardship & Resources.docx" }
+            ]
+        },
+        {
+            id: "family",
+            icon: "👨‍👩‍👧‍👦❤️",
+            title: "Family Members",
+            subtitle: "Data, Fractions & Growth",
+            desc: "Track family data, chore fairness, sleep patterns and exponential growth.",
+            activities: [
+                { code: "6.1", name: "Family Data Chart", desc: "Gather ages, heights, birth months; create bar charts.", subjects: "Maths", duration: "30 min", file: "Family Members/Theme_6_Activity_1_Family_Data_Chart.docx" },
+                { code: "6.2", name: "Family Fractions & Percentages", desc: "Calculate proportion of children, adults, male/female fractions.", subjects: "Maths", duration: "25 min", file: "Family Members/Theme_6_Activity_2_Family_Fractions_&_Percentages.docx" },
+                { code: "6.3", name: "Family Tree & Exponential Growth", desc: "Build family tree and compute growth over generations.", subjects: "Maths", duration: "40 min", file: "Family Members/Theme_6_Activity_3_Family_Tree_&_Exponential_Growth.docx" },
+                { code: "6.4", name: "Height Prediction Formula", desc: "Use mid-parental height formula to predict adult height.", subjects: "Biology, Maths", duration: "20 min", file: "Family Members/Theme_6_Activity_4_Height_Prediction_Formula.docx" },
+                { code: "6.5", name: "Chore Fairness Study", desc: "Track chore hours among family, find equity ratio.", subjects: "Maths, Social Studies", duration: "3 days logging", file: "Family Members/Theme_6_Activity_5_Chore_Fairness_Study.docx" },
+                { code: "6.6", name: "Sleep Pattern Analysis", desc: "Record sleep hours for 7 days, compute average and compare to recommendations.", subjects: "Health, Maths", duration: "7 days", file: "Family Members/Theme_6_Activity_6_Sleep_Pattern_Analysis.docx" },
+                { code: "6.7", name: "Family Communication Tracker", desc: "Log daily conversations, create graphs of communication trends.", subjects: "Literacy, Maths", duration: "5 days", file: "Family Members/Theme_6_Activity_7_Family_Communication_Tracker.docx" }
+            ]
+        },
+        {
+            id: "machines",
+            icon: "🚲⚙️",
+            title: "Machines & Transport",
+            subtitle: "Bicycle maths, speed, fuel costs",
+            desc: "Explore simple machines in the home, calculate distances and fuel efficiency.",
+            activities: [
+                { code: "7.1", name: "Bicycle Wheel Mathematics", desc: "Measure wheel diameter, calculate circumference and rotations per km.", subjects: "Maths", duration: "35 min", file: "Machines and transport/Activity_7.1_Bicycle_Wheel_Mathematics.docx" },
+                { code: "7.2", name: "Speed Distance Time", desc: "Record time for known distances (walking, biking), compute speed.", subjects: "Physics, Maths", duration: "40 min (field)", file: "Machines and transport/Activity_7.2_Speed_Distance_Time.docx" },
+                { code: "7.3", name: "Fuel Cost Calculator", desc: "Compute monthly fuel cost for family car or boda boda, efficiency L/100km.", subjects: "Maths", duration: "30 min", file: "Machines and transport/Activity_7.3_Fuel_Cost_Calculator.docx" },
+                { code: "7.4", name: "Machine Inventory Classification", desc: "List all machines in home (fan, blender, wheelbarrow) classify as simple/compound.", subjects: "Science", duration: "25 min", file: "Machines and transport/Activity_7.4_Machine_Inventory_Classification.docx" },
+                { code: "7.5", name: "Simple Machines Treasure Hunt", desc: "Find levers, screws, inclined planes at home; document mechanical advantage.", subjects: "Physics", duration: "45 min", file: "Machines and transport/Activity_7.5_Simple_Machines_Treasure_Hunt.docx" }
+            ]
+        },
+        {
+            id: "plants",
+            icon: "🌱🌿",
+            title: "Plants & Garden",
+            subtitle: "Germination, leaf geometry & soil",
+            desc: "Hands-on experiments with seeds, leaves, photosynthesis and garden planning.",
+            activities: [
+                { code: "8.1", name: "Seed Germination Race", desc: "Compare germination rates of beans, maize & peas.", subjects: "Biology", duration: "7 days", file: "Plants & Garden/Activity_8.1_Seed_Germination_Race.docx" },
+                { code: "8.2", name: "Leaf Geometry", desc: "Measure leaf length/width, find Fibonacci patterns, calculate area.", subjects: "Maths, Botany", duration: "40 min", file: "Plants & Garden/Activity_8.2_Leaf_Geometry.docx" },
+                { code: "8.3", name: "Photosynthesis Experiment", desc: "Test how light affects oxygen bubbles in aquatic plants (or leaf starch test).", subjects: "Science", duration: "2 days", file: "Plants & Garden/Activity_8.3_Photosynthesis_Experiment.docx" },
+                { code: "8.4", name: "Soil Water Retention Test", desc: "Compare how different soils (clay, sand, loam) retain water.", subjects: "Science", duration: "1 hour + observation", file: "Plants & Garden/Activity_8.4_Soil_Water_Retention_Test.docx" },
+                { code: "8.5", name: "Garden Planning — Crop Spacing", desc: "Plan a vegetable bed using recommended spacing; calculate max plants.", subjects: "Maths, Agriculture", duration: "45 min", file: "Plants & Garden/Activity_8.5_Garden_Planning_Crop_Spacing.docx" },
+                { code: "8.6", name: "Crop Growth Timelines", desc: "Track growth of a chosen crop, create timeline and growth rate graph.", subjects: "Biology, Maths", duration: "2 weeks", file: "Plants & Garden/Activity_8.6_Crop_Growth_Timelines.docx" }
+            ]
+        },
+        {
+            id: "weather",
+            icon: "🌦️☀️",
+            title: "Weather & Environment",
+            subtitle: "Temperature, rainfall & wind",
+            desc: "Observe local weather patterns, collect rainwater, measure surface heat.",
+            activities: [
+                { code: "9.1", name: "Two-Week Weather Log", desc: "Record daily temperature, rainfall, cloud cover; find trends.", subjects: "Geography, Maths", duration: "14 days", file: "Weather & Environment/9.1 Two-Week Weather Log.docx" },
+                { code: "9.2", name: "Rainwater Collection & Calculation", desc: "Set up rain gauge, calculate litres collected per sq metre.", subjects: "Maths", duration: "1 week (rain)", file: "Weather & Environment/9.2 Rainwater Collection & Calculation.docx" },
+                { code: "9.3", name: "Surface Heat Experiment", desc: "Measure temperature of soil, concrete, grass under same sunlight.", subjects: "Science", duration: "1 afternoon", file: "Weather & Environment/9.3 Surface Heat Experiment.docx" },
+                { code: "9.4", name: "Wind Direction Tracker", desc: "Build simple wind vane, record prevailing wind for 5 days.", subjects: "Science", duration: "5 days", file: "Weather & Environment/9.4 Wind Direction Tracker.docx" }
+            ]
+        },
+        {
+            id: "health",
+            icon: "💓🫁",
+            title: "Body & Health",
+            subtitle: "Pulse rate, hydration & lung capacity",
+            desc: "Investigate your body’s metrics, hygiene, and healthy habits.",
+            activities: [
+                { code: "10.1", name: "Pulse Rate & Exercise Science", desc: "Measure resting vs active pulse, graph recovery time.", subjects: "Biology, Maths", duration: "35 min", file: "Body & Health/10.1 Pulse Rate & Exercise Science.docx" },
+                { code: "10.2", name: "Hand Washing Study", desc: "Test effectiveness of handwashing methods using glitter/soil.", subjects: "Health Science", duration: "30 min", file: "Body & Health/10.2 Hand Washing Study.docx" },
+                { code: "10.3", name: "Daily Water Intake Tracker", desc: "Track 3-day water intake, compare to recommended amounts.", subjects: "Health, Maths", duration: "3 days", file: "Body & Health/10.3 Daily Water Intake Tracker.docx" },
+                { code: "10.4", name: "Body Measurements & Proportions", desc: "Measure height, arm span, foot length; investigate Vitruvian ratios.", subjects: "Maths", duration: "30 min", file: "Body & Health/10.4 Body Measurements & Proportions.docx" },
+                { code: "10.5", name: "Lung Capacity Estimate", desc: "Use a balloon to estimate vital lung capacity and compare across family.", subjects: "Biology, Maths", duration: "35 min", file: "Body & Health/10.5 Lung Capacity Estimate.docx" }
+            ]
+        }
+    ];
+
+    // dynamic render
+    const themesContainer = document.getElementById('themesContainer');
+    const activitiesPanel = document.getElementById('activitiesPanel');
+    let currentActiveThemeId = null;
+
+    function renderThemes() {
+        themesContainer.innerHTML = '';
+        THEMES_DATA.forEach(theme => {
+            const card = document.createElement('div');
+            card.className = 'theme-card';
+            card.setAttribute('data-theme-id', theme.id);
+            card.innerHTML = `
+                <div class="theme-icon">${theme.icon}</div>
+                <h2>${theme.title}</h2>
+                <div class="theme-sub">${theme.subtitle}</div>
+                <div class="theme-desc">${theme.desc}</div>
+                <div class="activity-count">📘 ${theme.activities.length} Activities</div>
+            `;
+            card.addEventListener('click', () => showThemeActivities(theme.id));
+            themesContainer.appendChild(card);
+        });
+    }
+
+    function showThemeActivities(themeId) {
+        const theme = THEMES_DATA.find(t => t.id === themeId);
+        if (!theme) return;
+        currentActiveThemeId = themeId;
+        // render activity panel
+        const activitiesHtml = `
+            <div class="activities-view active" id="activitiesView">
+                <button class="back-button" id="backToThemesBtn">← Back to all themes</button>
+                <div class="activities-header">
+                    <h2>${theme.icon} ${theme.title}</h2>
+                    <div class="sub">${theme.subtitle} — ${theme.desc}</div>
+                </div>
+                <div class="activity-list">
+                    ${theme.activities.map(act => `
+                        <div class="activity-card">
+                            <div class="activity-title">${act.name}</div>
+                            <div class="activity-code">Activity ${act.code}</div>
+                            <div class="activity-desc">${act.desc}</div>
+                            <div class="activity-meta">
+                                <span class="meta-chip">📚 ${act.subjects}</span>
+                                <span class="meta-chip">⏱️ ${act.duration}</span>
+                            </div>
+                            <a href="${act.file}" class="download-btn" download>📥 Download Workbook (.docx)</a>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        activitiesPanel.innerHTML = activitiesHtml;
+        // hide themes gallery, show activities panel
+        document.getElementById('themesGallery').style.display = 'none';
+        activitiesPanel.style.display = 'block';
+        const backBtn = document.getElementById('backToThemesBtn');
+        if (backBtn) backBtn.addEventListener('click', backToGallery);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToGallery() {
+        document.getElementById('themesGallery').style.display = 'block';
+        activitiesPanel.style.display = 'none';
+        activitiesPanel.innerHTML = '';
+        currentActiveThemeId = null;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // also handle possible direct anchor back & initial
+    renderThemes();
+    activitiesPanel.style.display = 'none';
+</script>
+</body>
+</html>

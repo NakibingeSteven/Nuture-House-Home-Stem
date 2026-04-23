@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANLABS Nurture House - Activity Workbooks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1F4E78 0%, #2E75B6 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+        }
+        
+        /* Theme Selection View */
+        .themes-view {
+            display: block;
+        }
+        
+        .themes-view.hidden {
+            display: none;
+        }
+        
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .theme-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .theme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #2E75B6;
+        }
+        
+        .theme-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .theme-card h2 {
+            font-size: 1.5rem;
+            color: #1F4E78;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .theme-card .subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .activity-count {
+            background: #f0f4f8;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #2E75B6;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        /* Activities View */
+        .activities-view {
+            display: none;
+        }
+        
+        .activities-view.shown {
+            display: block;
+        }
+        
+        .back-button {
+            background: #2E75B6;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: background 0.3s;
+        }
+        
+        .back-button:hover {
+            background: #1F4E78;
+        }
+        
+        .activities-title {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .activities-title h2 {
+            font-size: 2rem;
+            color: #1F4E78;
+            margin-bottom: 0.5rem;
+        }
+        
+        .activities-title .subtitle {
+            font-size: 1.05rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .activities-list {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .activity-item {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 5px solid #2E75B6;
+            transition: all 0.3s;
+        }
+        
+        .activity-item:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transform: translateX(5px);
+        }
+        
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        
+        .activity-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1F4E78;
+        }
+        
+        .activity-code {
+            background: #f0f4f8;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #2E75B6;
+            font-weight: 600;
+        }
+        
+        .activity-desc {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .activity-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .info-item {
+            background: #f8f9fa;
+            padding: 0.75rem;
+            border-radius: 6px;
+            color: #666;
+        }
+        
+        .info-item strong {
+            color: #2E75B6;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: #2E75B6;
+            color: white;
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        
+        .download-btn:hover {
+            background: #1F4E78;
+            transform: scale(1.05);
+        }
+        
+        .coming-soon {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 5px solid #FF9800;
+        }
+        
+        .coming-soon h3 {
+            color: #FF9800;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .coming-soon p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .themes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .activity-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SANLABS NURTURE HOUSE</h1>
+            <p>Home Science Activities</p>
+            <p style="font-size: 0.95rem; margin-top: 0.5rem; opacity: 0.9;">Select a theme to download individual activity workbooks</p>
+        </div>
+        
+        <!-- THEMES VIEW -->
+        <div class="themes-view" id="themesView">
+            <div class="themes-grid">
+                <!-- Theme 1: Utilities -->
+                <div class="theme-card" onclick="showActivities('theme1', '⚡ Utilities', 'Electricity, Water & Energy')">
+                    <div class="theme-icon">⚡</div>
+                    <h2>Theme 1: Utilities</h2>
+                    <p class="subtitle">Electricity, Water & Energy</p>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Understanding what powers and sustains your home</p>
+                    <div class="activity-count">2 Activities</div>
+                </div>
+                
+                <!-- Theme 2: Food & Kitchen -->
+                <div class="theme-card" onclick="showActivities('theme2', '🍳 Food & Kitchen', 'Cooking, Nutrition & Measurements')">
+                    <div class="theme-icon">🍳</div>
+                    <h2>Theme 2: Food & Kitchen</h2>
+                    <p class="subtitle">Cooking, Nutrition & Measurements</p>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">The science of cooking and what we eat</p>
+                    <div class="activity-count">2 Activities</div>
+                </div>
+                
+                <!-- Theme 3: Clothing & Household Items -->
+                <div class="theme-card" onclick="showActivities('theme3', '👗 Belongings', 'Clothes, Shoes & Household Items')">
+                    <div class="theme-icon">👗</div>
+                    <h2>Theme 3: Belongings</h2>
+                    <p class="subtitle">Clothes, Shoes & Household Items</p>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Counting, ratios, and making do with what you have</p>
+                    <div class="activity-count">4 Activities</div>
+                </div>
+                
+                <!-- Theme 4: Space & Structure -->
+                <div class="theme-card" onclick="showActivities('theme4', '🏠 Space & Structure', 'Measuring Rooms, Plans & Compound')">
+                    <div class="theme-icon">🏠</div>
+                    <h2>Theme 4: Space & Structure</h2>
+                    <p class="subtitle">Measuring Rooms, Plans & Compound</p>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Learn to measure your home and draw simple house plans</p>
+                    <div class="activity-count">6 Activities</div>
+                </div>
+            </div>
+            
+            <div class="coming-soon">
+                <h3>🚀 Coming Soon</h3>
+                <p>13 additional themes with 50+ more activities covering Family, Bible, Plants, Animals, Weather, Community, and more!</p>
+            </div>
+        </div>
+        
+        <!-- ACTIVITIES VIEW - THEME 1 -->
+        <div class="activities-view" id="theme1View">
+            <button class="back-button" onclick="backToThemes()">← Back to Themes</button>
+            
+            <div class="activities-title">
+                <h2>⚡ Theme 1: Utilities</h2>
+                <p class="subtitle">Electricity, Water & Energy — understanding what powers and sustains your home</p>
+            </div>
+            
+            <div class="activities-list">
+                <!-- Activity 1.1 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Appliance Power Audit</div>
+                            <div class="activity-code">Activity 1.1</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Calculate how much energy different appliances use daily. Find out which appliance costs the most to run and whether your home's total power load is safe.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths, Physics
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 45 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner to Intermediate
+                        </div>
+                    </div>
+                    <a href="1.1_Appliance_Power_Audit.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+                
+                <!-- Activity 1.2 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Water Flow Rate Investigation</div>
+                            <div class="activity-code">Activity 1.2</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Measure how fast water flows from your taps. Calculate daily family water use and estimate how many days your household could survive on stored water.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths, Science
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 40 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner
+                        </div>
+                    </div>
+                    <a href="1.2_Water_Flow_Rate.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ACTIVITIES VIEW - THEME 2 -->
+        <div class="activities-view" id="theme2View">
+            <button class="back-button" onclick="backToThemes()">← Back to Themes</button>
+            
+            <div class="activities-title">
+                <h2>🍳 Theme 2: Food & Kitchen</h2>
+                <p class="subtitle">Cooking, Nutrition & Measurements — the science of what we eat</p>
+            </div>
+            
+            <div class="activities-list">
+                <!-- Activity 2.1 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Recipe Scaling</div>
+                            <div class="activity-code">Activity 2.1</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Learn to multiply recipes for different numbers of people using proportions. Take a family recipe and scale it up for celebrations, then calculate the new costs.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 30 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner
+                        </div>
+                    </div>
+                    <a href="Food & Kitchen/2.1_Recipe_Scaling.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+                
+                <!-- Activity 2.4 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Food Group Audit</div>
+                            <div class="activity-code">Activity 2.4</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Classify foods as GO (carbs), GROW (protein), or GLOW (vitamins). Track meals for 5 days and analyze whether your family's diet is balanced.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Biology, Maths
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 5 days tracking + 20 min analysis
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner
+                        </div>
+                    </div>
+                    <a href="2.4_Food_Group_Audit.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ACTIVITIES VIEW - THEME 3 -->
+        <div class="activities-view" id="theme3View">
+            <button class="back-button" onclick="backToThemes()">← Back to Themes</button>
+            
+            <div class="activities-title">
+                <h2>👗 Theme 3: Belongings</h2>
+                <p class="subtitle">Clothes, Shoes & Household Items — counting, ratios, and making do with what you have</p>
+            </div>
+            
+            <div class="activities-list">
+                <!-- Activity 3.1 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">The Shoe Survey</div>
+                            <div class="activity-code">Activity 3.1</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Count every pair of shoes owned by each family member. Find the mean, median, and mode. Calculate fractions for school, work, and home shoes.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 30 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner
+                        </div>
+                    </div>
+                    <a href="Clothing & Household Items/3.1_The_Shoe_Survey.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+                
+                <!-- Activity 3.2 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Clothing Ratios</div>
+                            <div class="activity-code">Activity 3.2</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Count and compare clothing items for each family member. Write and simplify ratios of tops to bottoms. Explore what fraction of the wardrobe is used daily vs. rarely.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 35 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner
+                        </div>
+                    </div>
+                    <a href="Clothing & Household Items/3.2_Clothing_Ratios.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+                
+                <!-- Activity 3.3 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Maximum Days Without Washing</div>
+                            <div class="activity-code">Activity 3.3</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Count all tops for one person and figure out how many days they can go before washing is needed. Calculate the minimum wardrobe size for 7, 14, and 30 days.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 25 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner
+                        </div>
+                    </div>
+                    <a href="Clothing & Household Items/3.3_Maximum_Days_Without_Washing.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+                
+                <!-- Activity 3.5 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Oldest vs. Newest — Household Timeline</div>
+                            <div class="activity-code">Activity 3.5</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Find the oldest and newest items in your home. Estimate the age of 10 household belongings, calculate the average age, and discover what this reveals about your family's habits.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 40 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner to Intermediate
+                        </div>
+                    </div>
+                    <a href="Clothing & Household Items/3.5_Oldest_vs_Newest_Household_Timeline.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ACTIVITIES VIEW - THEME 4 -->
+        <div class="activities-view" id="theme4View">
+            <button class="back-button" onclick="backToThemes()">← Back to Themes</button>
+            
+            <div class="activities-title">
+                <h2>🏠 Theme 4: Space & Structure</h2>
+                <p class="subtitle">Measuring Rooms, Plans & Compound — learn to measure your home and draw simple house plans</p>
+            </div>
+            
+            <div class="activities-list">
+                <!-- Activity 4.1 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Room Measurements & Area</div>
+                            <div class="activity-code">Activity 4.1</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Measure the length and width of each room using a tape measure or your foot as a unit. Calculate floor area, compare rooms, and find what fraction of the total area each room occupies.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 45 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner
+                        </div>
+                    </div>
+                    <a href="Space & Structure/4.1_Room_Measurements_Area.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+                
+                <!-- Activity 4.2 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Simple House Plan</div>
+                            <div class="activity-code">Activity 4.2</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Draw a bird's eye view of your home. Label each room, door, and window, then use a scale (1 cm = 1 metre). Add the compound, fence, and garden. Compare your plan with a neighbour's layout.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths, Geography
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 50 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Intermediate
+                        </div>
+                    </div>
+                    <a href="Space & Structure/4.2_Simple_House_Plan.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+                
+                <!-- Activity 4.3 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Compound & Open Space</div>
+                            <div class="activity-code">Activity 4.3</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Measure your full compound and calculate how the land is divided. Find what fraction is house, garden, parking, and open ground — then figure out if there's enough outdoor space for everyone.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 40 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner to Intermediate
+                        </div>
+                    </div>
+                    <a href="Space & Structure/4.3_Compound_Open_Space.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+                
+                <!-- Activity 4.4 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Volume of a Room</div>
+                            <div class="activity-code">Activity 4.4</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Measure your bedroom's length, width, and height. Calculate its volume and the mass of air inside. Estimate how long it would take to replace all the air if you opened the window.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths, Physics
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 40 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Intermediate
+                        </div>
+                    </div>
+                    <a href="Space & Structure/4.4_Volume_of_a_Room.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+                
+                <!-- Activity 4.5 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Window, Door & Veranda Survey</div>
+                            <div class="activity-code">Activity 4.5</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Count all windows and doors, calculate their ratio to rooms, measure a window's area, and estimate the cost to replace it. Then find how many people your veranda can seat.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Maths
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 35 minutes
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner
+                        </div>
+                    </div>
+                    <a href="Space & Structure/4.5_Window_Door_Veranda_Survey.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+                
+                <!-- Activity 4.6 -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div>
+                            <div class="activity-title">Shadow Mapping — Tracking the Sun</div>
+                            <div class="activity-code">Activity 4.6</div>
+                        </div>
+                    </div>
+                    <p class="activity-desc">At 7am, 12pm, and 5pm, stand in the same spot and measure your shadow. Record its length and direction, draw a diagram, and discover what shadows reveal about the Sun's movement across the sky.</p>
+                    <div class="activity-info">
+                        <div class="info-item">
+                            <strong>Subject:</strong> Science, Geography
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> 3 observations across 1 day + 20 min analysis
+                        </div>
+                        <div class="info-item">
+                            <strong>Format:</strong> 2-page workbook (intro + activity sheet)
+                        </div>
+                        <div class="info-item">
+                            <strong>Level:</strong> Beginner
+                        </div>
+                    </div>
+                    <a href="Space & Structure/4.6_Shadow_Mapping.docx" download class="download-btn">↓ Download Workbook</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showActivities(themeId, themeName, themeSubtitle) {
+            document.getElementById('themesView').classList.add('hidden');
+            document.getElementById(themeId + 'View').classList.add('shown');
+            window.scrollTo(0, 0);
+        }
+        
+        function backToThemes() {
+            document.getElementById('themesView').classList.remove('hidden');
+            document.getElementById('theme1View').classList.remove('shown');
+            document.getElementById('theme2View').classList.remove('shown');
+            document.getElementById('theme3View').classList.remove('shown');
+            document.getElementById('theme4View').classList.remove('shown');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
